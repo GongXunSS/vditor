@@ -38,6 +38,9 @@ export class Outline {
             const range = getSelection().getRangeAt(0);
             if (vditor[vditor.currentMode].element.contains(range.startContainer)) {
                 setSelectionFocus(range);
+            } else {
+                // 编辑器不需要获得焦点, 这会导致滚动位置被清空
+                // vditor[vditor.currentMode].element.focus();
             }
         }
         setPadding(vditor);
