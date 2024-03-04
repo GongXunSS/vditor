@@ -52,3 +52,16 @@ export const matchHotKey = (hotKey: string, event: KeyboardEvent) => {
     }
     return false;
 };
+
+export function matchHotkeyNew(hotkey: string, event: KeyboardEvent) {
+
+    const matchAlt = hotkey.match(/!/) != null == event.altKey
+    const matchMeta = hotkey.match(/⌘/) != null == event.metaKey
+    const matchCtrl = hotkey.match(/\^/) != null == event.ctrlKey
+    const matchShifter = hotkey.match(/\+/) != null == event.shiftKey
+
+    if (matchAlt && matchCtrl && matchShifter && matchMeta) {
+        return hotkey.match(new RegExp(`\\b${event.key}\\b`, "i"))
+    }
+
+}
