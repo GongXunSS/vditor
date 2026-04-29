@@ -23,19 +23,20 @@ export const exportMarkdown = (vditor: IVditor) => {
 
 export const exportPDF = (vditor: IVditor) => {
     vditor.tip.show(window.VditorI18n.generate, 3800);
-    const iframe = document.querySelector("iframe");
+    const iframe = document.querySelector("#vditorExportIframe") as HTMLIFrameElement;
     iframe.contentDocument.open();
     iframe.contentDocument.write(`<link rel="stylesheet" href="${vditor.options.cdn}/dist/index.css"/>
 <script src="${vditor.options.cdn}/dist/method.min.js"></script>
-<div id="preview"></div>
+<div id="preview" style="width: 800px"></div>
 <script>
 window.addEventListener("message", (e) => {
   if(!e.data) {
     return;
   }
   Vditor.preview(document.getElementById('preview'), e.data, {
+    cdn: "${vditor.options.cdn}",
     markdown: {
-      theme: "${vditor.options.preview.theme}"
+      theme: ${JSON.stringify(vditor.options.preview.theme)}
     },
     hljs: {
       style: "${vditor.options.preview.hljs.style}"
@@ -68,12 +69,14 @@ export const exportHTML = (vditor: IVditor) => {
         math: ${JSON.stringify(vditor.options.preview.math)},
     });
     Vditor.mermaidRender(previewElement, '${vditor.options.cdn}', '${vditor.options.theme}');
+    Vditor.SMILESRender(previewElement, '${vditor.options.cdn}', '${vditor.options.theme}');
+    Vditor.markmapRender(previewElement, '${vditor.options.cdn}');
     Vditor.flowchartRender(previewElement, '${vditor.options.cdn}');
     Vditor.graphvizRender(previewElement, '${vditor.options.cdn}');
     Vditor.chartRender(previewElement, '${vditor.options.cdn}', '${vditor.options.theme}');
     Vditor.mindmapRender(previewElement, '${vditor.options.cdn}', '${vditor.options.theme}');
     Vditor.abcRender(previewElement, '${vditor.options.cdn}');
-    Vditor.mediaRender(previewElement);
+    ${vditor.options.preview.render.media.enable ? 'Vditor.mediaRender(previewElement);' : ""}
     Vditor.speechRender(previewElement);
 </script>
 <script src="${vditor.options.extPath}/dist/js/icons/${vditor.options.icon}.js"></script></body></html>`;

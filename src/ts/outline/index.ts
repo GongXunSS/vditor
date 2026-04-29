@@ -1,6 +1,6 @@
 import {Constants} from "../constants";
 import {outlineRender} from "../markdown/outlineRender";
-import {setPadding} from "../ui/initUI";
+import {set_padding} from "../ui/initUI";
 import {setSelectionFocus} from "../util/selection";
 
 export class Outline {
@@ -16,7 +16,7 @@ export class Outline {
     public render(vditor: IVditor) {
         let html = "";
         if (vditor.preview.element.style.display === "block") {
-            html = outlineRender(vditor.preview.element.lastElementChild as HTMLElement,
+            html = outlineRender(vditor.preview.previewElement,
                 this.element.lastElementChild, vditor);
         } else {
             html = outlineRender(vditor[vditor.currentMode].element, this.element.lastElementChild, vditor);
@@ -24,7 +24,7 @@ export class Outline {
         return html;
     }
 
-    public toggle(vditor: IVditor, show = true) {
+    public toggle(vditor: IVditor, show = true, focus = true) {
         const btnElement = vditor.toolbar.elements.outline?.firstElementChild;
         if (show) {
             this.element.style.display = "block";
@@ -34,7 +34,7 @@ export class Outline {
             this.element.style.display = "none";
             btnElement?.classList.remove("vditor-menu--current");
         }
-        if (getSelection().rangeCount > 0) {
+        if (focus && getSelection().rangeCount > 0) {
             const range = getSelection().getRangeAt(0);
             if (vditor[vditor.currentMode].element.contains(range.startContainer)) {
                 setSelectionFocus(range);
@@ -43,6 +43,6 @@ export class Outline {
                 // vditor[vditor.currentMode].element.focus();
             }
         }
-        setPadding(vditor);
+        set_padding(vditor);
     }
 }

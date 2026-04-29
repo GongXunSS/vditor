@@ -5,12 +5,6 @@ import {accessLocalStorage} from "../util/compatibility";
 import {setContentTheme} from "./setContentTheme";
 import {setTheme} from "./setTheme";
 
-declare global {
-  interface Window {
-    visualViewport: HTMLElement;
-  }
-}
-
 export const initUI = (vditor: IVditor) => {
   vditor.element.innerHTML = "";
   vditor.element.classList.add("vditor");
@@ -81,7 +75,7 @@ export const initUI = (vditor: IVditor) => {
   if (vditor.toolbar.elements.export) {
     // for export pdf
     vditor.element.insertAdjacentHTML("beforeend",
-      '<iframe style="width: 100%;height: 0;border: 0"></iframe>');
+      '<iframe id="vditorExportIframe" style="width: 100%;height: 0;border: 0"></iframe>');
   }
 
   setEditMode(vditor, vditor.options.mode, afterRender(vditor));
