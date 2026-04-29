@@ -11,13 +11,13 @@ import {renderToc} from "../util/toc";
 interface IUndo {
     hasUndo: boolean;
     lastText: string;
-    redoStack: DiffMatchPatch.patch_obj[][];
-    undoStack: DiffMatchPatch.patch_obj[][];
+    redoStack: any[];
+    undoStack: any[];
 }
 
 class Undo {
     private stackSize = 50;
-    private dmp: DiffMatchPatch.diff_match_patch;
+    private dmp: any;
     private wysiwyg: IUndo;
     private ir: IUndo;
     private sv: IUndo;
@@ -132,12 +132,12 @@ class Undo {
         }
     }
 
-    private renderDiff(state: DiffMatchPatch.patch_obj[], vditor: IVditor, isRedo: boolean = false) {
+    private renderDiff(state: any[], vditor: IVditor, isRedo: boolean = false) {
         let text;
         if (isRedo) {
             const redoPatchList = this.dmp.patch_deepCopy(state).reverse();
-            redoPatchList.forEach((patch) => {
-                patch.diffs.forEach((diff) => {
+            redoPatchList.forEach((patch: any) => {
+                patch.diffs.forEach((diff: any) => {
                     diff[0] = -diff[0];
                 });
             });

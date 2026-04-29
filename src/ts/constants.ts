@@ -29,6 +29,12 @@ export abstract class Constants {
         // ext
         "solidity", "yul"
     ];
+    public static readonly ALIAS_CODE_LANGUAGES: string[] = [
+        // 自定义
+        "abc", "plantuml", "mermaid", "flowchart", "echarts", "mindmap", "graphviz", "math", "markmap", "smiles",
+        // 别名
+        "js", "ts", "html", "toml", "c#", "bat"
+    ];
     public static readonly CDN = `https://unpkg.com/vscode-vditor@${VDITOR_VERSION}`;
     public static readonly MARKDOWN_OPTIONS = {
         autoSpace: false,

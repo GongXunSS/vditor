@@ -1,6 +1,6 @@
 import {Constants} from "../constants";
 import {outlineRender} from "../markdown/outlineRender";
-import {set_padding} from "../ui/initUI";
+import {setPadding} from "../ui/initUI";
 import {setSelectionFocus} from "../util/selection";
 
 export class Outline {
@@ -43,6 +43,6 @@ export class Outline {
                 // vditor[vditor.currentMode].element.focus();
             }
         }
-        set_padding(vditor);
+        setPadding(vditor);
     }
 }

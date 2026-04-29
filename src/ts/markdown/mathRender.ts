@@ -9,6 +9,8 @@ declare const katex: {
         displayMode: boolean;
         output: string;
         macros: object;
+        strict?: boolean | string | undefined;
+        throwOnError?: boolean | undefined;
     }): string;
 };
 
